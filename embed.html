@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OXMap | Embedded map</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="fullscreen embed">
+  <iframe id="oxmap" title="OXMap - University of Oxford" allow="geolocation; fullscreen" allowfullscreen></iframe>
+  <a id="open-full" class="open-full" target="_blank" rel="noopener noreferrer" aria-label="Open full University map" title="Open full University map">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M20 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h6"/></svg>
+    <span>Open full map</span>
+  </a>
+  <script src="oxmap.js"></script>
+  <script>OXMap.initEmbed(document.getElementById('oxmap'), document.getElementById('open-full'));</script>
+</body>
+</html>

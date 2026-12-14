@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OXMap | Departmental embed test</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; background: #f5f7f8; color: #002147; font: 14px Arial, sans-serif; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    input, select, button { padding: 7px; font: inherit; }
+    input[type=number] { width: 90px; }
+    .preview { overflow: auto; max-width: 100%; }
+    iframe { display: block; border: 1px solid #dce5ea; background: white; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <label>Building OBJECTID <input id="building" type="number" min="1" value="188"></label>
+    <label>Size <select id="preset"><option value="1000,570">1000 x 570</option><option value="800,500">800 x 500</option><option value="600,500">600 x 500</option><option value="390,600">390 x 600</option><option value="custom">Custom</option></select></label>
+    <label>Width <input id="width" type="number" min="250" value="1000"></label>
+    <label>Height <input id="height" type="number" min="250" value="570"></label>
+    <button id="apply">Apply</button>
+  </div>
+  <div class="preview"><iframe id="preview" title="Departmental OXMap embed preview" allow="geolocation; fullscreen" allowfullscreen></iframe></div>
+  <p>Departmental iframe code (copy into a website):</p>
+  <pre><code id="snippet"></code></pre>
+  <script>
+    const $ = id => document.getElementById(id);
+    $('preset').addEventListener('change', () => {
+      if ($('preset').value === 'custom') return;
+      const [w,h] = $('preset').value.split(','); $('width').value=w; $('height').value=h;
+      resize();
+    });
+    function resize() {
+      $('preview').style.width = $('width').value + 'px';
+      $('preview').style.height = $('height').value + 'px';
+    }
+    function update() {
+      const b = $('building').value;
+      const embed = new URL('./embed.html', location.href);
+      if (/^[1-9]\d*$/.test(b)) embed.searchParams.set('building', b);
+      $('preview').src = embed.href;
+      resize();
+      const safeUrl = embed.href.replaceAll('&','&amp;').replaceAll('"','&quot;');
+      $('snippet').textContent = `<iframe src="${safeUrl}" title="University of Oxford map" style="width:100%;height:${$('height').value}px;border:0;" allow="geolocation; fullscreen" allowfullscreen></iframe>`;
+    }
+    $('apply').addEventListener('click', update);
+    update();
+  </script>
+</body>
+</html>
